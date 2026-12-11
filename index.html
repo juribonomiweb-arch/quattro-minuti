@@ -135,13 +135,15 @@ body.done #bd{display:block;animation:focus 2s cubic-bezier(.2,.7,.2,1) 2.2s bot
 
   const topB = document.querySelector('.ui > div'), botB = document.querySelector('.bot'), root = document.documentElement.style;
   let D = 260, CY = innerHeight / 2;
-  const measure = () => {
+  const measure = now => {
     const a = topB.getBoundingClientRect().bottom, b = botB.getBoundingClientRect().top;
     const dt = Math.max(120, Math.min(innerWidth * .7, 420, b - a - 36));
-    D += (dt - D) * .1; CY += ((a + b) / 2 - CY) * .1;
+    if (now) { D = dt; CY = (a + b) / 2; } else { D += (dt - D) * .1; CY += ((a + b) / 2 - CY) * .1; }
     root.setProperty('--d', D.toFixed(1) + 'px'); root.setProperty('--cy', CY.toFixed(1) + 'px');
   };
-  measure(); D = Math.max(120, Math.min(innerWidth * .7, 420)); 
+  measure(true);
+  addEventListener('resize', () => measure(true));
+  try { document.fonts.ready.then(() => measure(true)); } catch (e) {}
 
   let G = null;
   try {
@@ -205,7 +207,7 @@ body.done #bd{display:block;animation:focus 2s cubic-bezier(.2,.7,.2,1) 2.2s bot
   const frame = now => {
     if (now - last > 2500) { tx = Math.sin(now / 3200) * .35; ty = Math.cos(now / 4100) * .25; }
     px += (tx - px) * .07; py += (ty - py) * .07;
-    measure();
+    measure(false);
     if (G) {
       const H = innerHeight, tn = Math.tan(G.T.MathUtils.degToRad(17.5));
       const z = 2 * (G.R + G.TUBE) * H / (2 * tn * D);
