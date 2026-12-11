@@ -224,7 +224,7 @@ body.done #bd{display:block;animation:focus 2s cubic-bezier(.2,.7,.2,1) 2.2s bot
       const pos = G.dust.geometry.attributes.position;
       for (let i = 0; i < pos.count; i++) { let y = pos.getY(i) + G.speed[i]; if (y > 4) y = -4; pos.setY(i, y); }
       pos.needsUpdate = true;
-      G.cam.position.x = px * .3; G.cam.position.y = G.pivot.position.y - py * .2; G.cam.lookAt(0, G.pivot.position.y, 0);
+      G.cam.position.x = px * .3; G.cam.position.y = -py * .2; G.cam.lookAt(0, 0, 0);
       G.r.render(G.scene, G.cam);
     }
     requestAnimationFrame(frame);
